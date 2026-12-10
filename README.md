@@ -1,0 +1,16 @@
+# Barfi — برفی
+
+A tiny Persian RTL shareable prank/invitation website. Generate a personalized link with a friend's name, then share it via Telegram, WhatsApp, or the native share sheet.
+
+## Features
+- Personalized links using URL query parameters (`?to=...` and optional `&from=...`)
+- One-click copy, Telegram, WhatsApp, and native share
+- Recipient reveal and friendly acceptance message
+- Responsive RTL layout, snowfall animation, reduced-motion support
+- No backend, database, account, or tracking required
+
+## Deploy
+This is a static site. Serve the repository root as the Pages output directory; no build command is needed.
+
+## Note
+The acceptance interaction is playful and local to the recipient's browser. It does not send a notification to the sender or create a real booking.
