@@ -204,7 +204,13 @@
     .donate-instagram{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 17px;margin-top:13px;border-radius:13px;background:linear-gradient(100deg,#b7efff,#d2c2ff);color:#141b35;text-decoration:none;font-size:12px;font-weight:900}
     .donate-instagram svg{width:17px;height:17px}
     .donate-note{font-size:10px!important;color:#8092b1!important;margin:10px auto 0!important}
-    .icon-library symbol{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .icon-library symbol path,
+    .icon-library symbol rect,
+    .icon-library symbol circle,
+    .icon-library symbol line,
+    .icon-library symbol polyline{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .icon-library{color:inherit}
+    .icon-library symbol path[fill]{fill:none}
     .create-mode .recipient{display:none!important}
     .create-mode #createCard{display:block!important}
     .create-mode .top-action{background:transparent;border-color:#d6efff22;color:#c9d9ec}
