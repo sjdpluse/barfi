@@ -14,6 +14,10 @@ A tiny Persian RTL shareable prank/invitation website. Generate a personalized l
 - Embedded YouTube video configured for muted autoplay with an on-page sound toggle
 - Google Sans typography for the SJDplus Developments credit
 - Professional inline SVG iconography
+- Four ordered YouTube suggestions embedded below the recipient's Barfi message, with a compact mobile selector
+- Click-to-enter intro featuring the animated snow globe
+- Dedicated creator view at `/?create=1`
+- Random party donation prompt with Instagram coordination via `@seejaai`
 - No backend, database, account, or tracking required
 
 ## Deploy
