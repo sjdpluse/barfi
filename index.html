@@ -304,7 +304,7 @@
           <div class="sender-photo-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-snowflake"/></svg><span>عکس برفیِ فرستنده</span></div>
         </div>
         <p id="recipientText">یکی از دوستانت تو را برفی کرده؛ طبق قانون نانوشتهٔ رفاقت، حالا باید مهمانی بدهی! 😄</p>
-        <button class="accept" id="acceptBtn" type="button">قبول! مهمانی با من <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-party"/></svg></button>
+        <button class="accept" id="acceptBtn" type="button" aria-expanded="false" aria-controls="partyPanel">قبول! مهمانی با من <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-party"/></svg></button>
 
         <section class="video-stage" id="videoStage" aria-label="پیشنهادهای برفی">
           <div class="video-head">
@@ -519,6 +519,73 @@
           console.error('Barfi invitation could not be loaded:',error);
         }
       }
+
+      // The invitation acceptance flow must be wired explicitly; the old markup had no click handlers.
+      const acceptBtn=$('acceptBtn');
+      const partyPanel=$('partyPanel');
+      const partyOptions=Array.from(document.querySelectorAll('.party-option'));
+      const selectionNote=$('selectionNote');
+      const shareChoiceBtn=$('shareChoiceBtn');
+      const copyChoiceBtn=$('copyChoiceBtn');
+      let selectedParty='';
+
+      acceptBtn?.addEventListener('click',()=>{
+        if(!isRecipient||createMode||!partyPanel)return;
+        partyPanel.classList.add('show');
+        acceptBtn.disabled=true;
+        acceptBtn.setAttribute('aria-expanded','true');
+        acceptBtn.innerHTML='قبول شد! حالا مهمانی را انتخاب کن <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-party"/></svg>';
+        const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+        requestAnimationFrame(()=>partyPanel.scrollIntoView({behavior:reducedMotion?'auto':'smooth',block:'center'}));
+        toast('قبول شد! حالا محل مهمانی را انتخاب کن. 🎉');
+      });
+
+      partyOptions.forEach(option=>option.addEventListener('click',()=>{
+        selectedParty=option.dataset.party||'';
+        partyOptions.forEach(item=>item.setAttribute('aria-pressed',String(item===option)));
+        if(selectionNote)selectionNote.textContent=selectedParty?'انتخاب تو: '+selectedParty+' 🎉':'هنوز جایی انتخاب نکردی.';
+        if(shareChoiceBtn)shareChoiceBtn.disabled=!selectedParty;
+        if(copyChoiceBtn)copyChoiceBtn.disabled=!selectedParty;
+      }));
+
+      function partyChoiceMessage(){
+        const greeting=sender?sender+' جان،':'سلام رفیق،';
+        return greeting+' من دعوت برفی را قبول کردم و برای مهمانی «'+selectedParty+'» را انتخاب کردم. پس هماهنگ کنیم! 🎉❄️';
+      }
+
+      async function copyPartyChoice(){
+        if(!selectedParty)return;
+        const message=partyChoiceMessage();
+        try{
+          await navigator.clipboard.writeText(message);
+        }catch{
+          const field=document.createElement('textarea');
+          field.value=message;field.setAttribute('readonly','');
+          field.style.position='fixed';field.style.opacity='0';
+          document.body.appendChild(field);field.select();
+          const copied=document.execCommand('copy');
+          field.remove();
+          if(!copied)throw new Error('clipboard_unavailable');
+        }
+      }
+
+      shareChoiceBtn?.addEventListener('click',async()=>{
+        if(!selectedParty)return;
+        const shareData={title:'قبول مهمانی برفی 🎉',text:partyChoiceMessage(),url:location.href};
+        if(typeof navigator.share==='function'){
+          try{await navigator.share(shareData);}
+          catch(error){if(error?.name!=='AbortError')toast('اشتراک‌گذاری انجام نشد؛ از دکمه کپی پیام استفاده کن.');}
+        }else{
+          try{await copyPartyChoice();toast('متن قبول مهمانی کپی شد؛ برای رفیقت بفرست. ❄️');}
+          catch{toast('کپی پیام انجام نشد؛ متن را دستی انتخاب کن.');}
+        }
+      });
+
+      copyChoiceBtn?.addEventListener('click',async()=>{
+        try{await copyPartyChoice();toast('پیام قبول مهمانی کپی شد! ❄️');}
+        catch{toast('کپی پیام انجام نشد؛ دوباره تلاش کن.');}
+      });
+
       if(barfiId)loadBarfiInvite();
 
       // Keep image work on the client: resize and encode as JPEG before upload.
