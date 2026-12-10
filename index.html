@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap" rel="stylesheet">
   <style>
     :root{color-scheme:dark;--bg:#10152f;--panel:#171e3d;--ice:#dff5ff;--muted:#aab7d1;--cyan:#80e4f5;--violet:#a69bff;--pink:#ffb8d5}
@@ -122,7 +123,7 @@
     .video-sound:hover{background:#8ceaff20;border-color:#91eaff80}
     .video-sound svg{width:16px;height:16px}
     .video-frame-shell{position:relative;z-index:1;margin-top:13px;padding:1px;border-radius:17px;background:linear-gradient(130deg,#9deeff88,#b9aaff55,#ffcae055);box-shadow:0 14px 38px #03091c70}
-    .video-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:16px;background:#080d20}
+    .video-frame{position:relative;aspect-ratio:16/9;min-height:200px;overflow:hidden;border-radius:16px;background:#080d20}
     .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .video-meta{padding:11px 2px 0;color:#91a2bf;font-size:10px}
     .video-meta a{color:#b7eefa;text-decoration:none;text-underline-offset:3px}
@@ -133,7 +134,7 @@
     .footnote{text-align:center;color:#7888a8;font-size:11px;margin:29px auto 0;line-height:1.9}
     footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#8191ae;font-size:11px;margin-top:32px;text-align:center}
     footer .heart{color:#ffb9d3;font-size:15px;line-height:1}
-    footer .footer-credit{margin-top:5px;color:#a9eafa;font-family:"Google Sans Flex","Google Sans",sans-serif;font-size:12px;font-weight:650;letter-spacing:1.1px;text-transform:none;font-variation-settings:"opsz" 14,"wght" 650}
+    footer .footer-credit{margin-top:5px;color:#a9eafa;font-family:"Google Sans","Google Sans Flex",sans-serif;font-size:12px;font-weight:650;letter-spacing:1.1px;text-transform:none;font-variation-settings:"opsz" 14,"wght" 650}
     .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e5f8ff;color:#14203d;border-radius:99px;padding:10px 17px;font-size:12px;font-weight:800;box-shadow:0 10px 30px #0005;transition:all .25s;z-index:5;white-space:nowrap}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     .snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
@@ -145,7 +146,7 @@
     .intro-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;animation:introRise .9s cubic-bezier(.16,1,.3,1) both}
     .intro-mark{width:82px;height:82px;display:grid;place-items:center;border-radius:28px;border:1px solid #a4edff55;background:linear-gradient(145deg,#b6f2ff22,#a99aff1c);box-shadow:0 0 65px #8feaff21,inset 0 1px #fff3;animation:introPulse 2s ease-in-out infinite}
     .intro-mark svg{width:39px;height:39px}
-    .intro-kicker{font:600 10px/1 "Google Sans Flex","Google Sans",sans-serif;letter-spacing:2.4px;color:#a9d7eb;text-transform:uppercase}
+    .intro-kicker{font:600 10px/1 "Google Sans","Google Sans Flex",sans-serif;letter-spacing:2.4px;color:#a9d7eb;text-transform:uppercase}
     .intro-title{font-size:clamp(42px,8vw,68px);line-height:1.2;font-weight:900;letter-spacing:-2px;background:linear-gradient(100deg,#fff,#a6f0ff 45%,#c6baff);background-clip:text;-webkit-background-clip:text;color:transparent}
     .intro-subtitle{font-size:12px;color:#afc2de;letter-spacing:.4px}
     .intro-progress{width:118px;height:2px;border-radius:10px;overflow:hidden;background:#d8f4ff20;margin-top:13px}
