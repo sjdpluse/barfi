@@ -611,8 +611,7 @@
           }
           $('shareLink').value=data.share_url;
           $('result').classList.add('show');
-          $('result-desc')?.remove();
-          const description=$('.result-desc');
+          const description=document.querySelector('#result .result-desc');
           if(description){
             description.textContent=data.notification_status==='sent'
               ? 'لینک ساخته شد و عکس و مشخصات هم به ربات تلگرام ارسال شد. حالا لینک را برای رفیقت بفرست! ❄️'
