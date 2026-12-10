@@ -69,6 +69,24 @@
     .field input{width:100%;height:49px;border:1px solid #d3edff24;border-radius:13px;background:#080e25a6;color:white;padding:0 14px;outline:none;transition:border .2s,box-shadow .2s}
     .field input::placeholder{color:#71809e}
     .field input:focus{border-color:#8de7f5a6;box-shadow:0 0 0 3px #80e4f51a}
+    .photo-field{margin-top:17px}
+    .photo-field label.photo-label{display:flex;align-items:center;gap:6px;color:#cfdbec;font-size:12px;font-weight:700;margin:0 0 8px}
+    .photo-label .required-tag{color:#ffccdc;font-size:10px;font-weight:700}
+    .photo-upload{position:relative;min-height:116px;display:grid;place-items:center;padding:13px;border:1px dashed #9deaff66;border-radius:16px;background:linear-gradient(120deg,#9beaff08,#b9aaff08);transition:border-color .2s,background .2s}
+    .photo-upload:hover{border-color:#9deaffad;background:linear-gradient(120deg,#9beaff12,#b9aaff12)}
+    .photo-upload input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+    .photo-upload:focus-within{outline:2px solid #95eaff88;outline-offset:3px}
+    .photo-upload-prompt{display:flex;flex-direction:column;align-items:center;gap:6px;color:#b9cde4;text-align:center;font-size:11px;line-height:1.8}
+    .photo-upload-prompt svg{width:25px;height:25px;color:#a9efff}
+    .photo-upload-prompt strong{color:#e3f8ff;font-size:12px}
+    .photo-upload-prompt small{color:#899bb9;font-size:10px}
+    .photo-preview-wrap{display:flex;align-items:center;gap:12px;width:100%;min-width:0}
+    .photo-preview-wrap[hidden],.photo-upload-prompt[hidden],.photo-remove[hidden]{display:none!important}
+    .photo-preview-wrap img{width:68px;height:78px;flex:0 0 68px;object-fit:cover;border-radius:11px;border:1px solid #a9eaff55}
+    .photo-preview-info{flex:1;min-width:0;text-align:right}
+    .photo-preview-info strong{display:block;color:#dff8ff;font-size:11px;margin-bottom:4px}
+    .photo-preview-info small{display:block;color:#94a9c7;font-size:10px;line-height:1.7;overflow-wrap:anywhere}
+    .photo-remove{margin-top:10px;border:1px solid #ffb9d533;border-radius:9px;background:#ffb9d30c;color:#ffc6dc;padding:7px 10px;font-size:10px;font-weight:800}
     .primary{margin-top:16px;width:100%;height:54px;border:0;border-radius:15px;color:#111831;font-weight:900;font-size:15px;background:linear-gradient(100deg,#b4f1ff,#c3c0ff 58%,#ffd1e3);box-shadow:0 9px 28px #91dfff24;transition:transform .2s,filter .2s}
     .primary:hover{transform:translateY(-2px);filter:brightness(1.06)}
     .primary:active{transform:translateY(0)}
@@ -81,14 +99,22 @@
     .small-btn{height:42px;flex-shrink:0;padding:0 13px;border:1px solid #a4eaff55;border-radius:10px;background:#9deaff18;color:#c9f8ff;font-size:12px;font-weight:700}
     .share-row{display:flex;gap:8px;margin-top:9px}
     .share-row button{flex:1;height:40px;border-radius:10px;border:1px solid #ffffff25;background:#ffffff0a;color:#e9f7ff;font-size:12px;font-weight:700}
-    .recipient{display:none;max-width:570px;margin:0 auto 18px;text-align:center;padding:26px 22px;border-radius:25px;border:1px solid #d5f3ff35;background:linear-gradient(145deg,#b6eeff16,#c2baff0b);box-shadow:0 18px 55px #050a1c70}
+    .recipient{display:none;width:min(100%,690px);margin:0 auto 20px;text-align:center;padding:clamp(18px,4vw,31px);border-radius:28px;border:1px solid #d5f3ff35;background:radial-gradient(ellipse at 50% 0%,#9ceaff12,transparent 50%),linear-gradient(145deg,#1c2749e8,#151c39f2);box-shadow:0 24px 85px #050a1c80,inset 0 1px #ffffff18;backdrop-filter:blur(18px)}
     .recipient.show{display:block;animation:rise .45s ease both}
     .recipient .stamp{font-size:42px;line-height:1.4}
-    .recipient h2{font-size:25px;margin:6px 0}
-    .recipient p{color:#c0cee2;font-size:14px;line-height:2;margin:0 auto 17px;max-width:420px}
-    .recipient .accept{border:0;border-radius:13px;padding:13px 22px;font-weight:900;color:#13203b;background:linear-gradient(100deg,#b7f3ff,#d4c7ff)}
-    .recipient .again{display:block;margin:12px auto 0;border:0;background:transparent;color:#b5d7ef;font-size:12px;text-decoration:underline;text-underline-offset:4px}
+    .recipient h2{font-size:clamp(21px,4vw,28px);margin:6px 0 8px;font-weight:900}
+    .recipient p{color:#c0cee2;font-size:14px;line-height:2;margin:0 auto 17px;max-width:460px}
+    .sender-photo-wrap{position:relative;width:min(100%,300px);margin:15px auto 17px;padding:6px;border:1px solid #a8eaff55;border-radius:23px;background:linear-gradient(145deg,#a9f0ff22,#b9aaff1d);box-shadow:0 14px 44px #03091c80}
+    .sender-photo-wrap[hidden]{display:none!important}
+    .sender-photo-wrap img{display:block;width:100%;aspect-ratio:4/5;max-height:370px;object-fit:cover;object-position:center;border-radius:17px;background:#0b122a}
+    .sender-photo-label{display:flex;align-items:center;justify-content:center;gap:7px;color:#bdefff;font-size:10px;font-weight:800;padding:9px 3px 3px}
+    .sender-photo-label svg{width:14px;height:14px}
+    .recipient .accept{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:min(100%,360px);min-height:49px;margin:7px auto 0;padding:12px 22px;border:1px solid #c7f4ff80;border-radius:14px;font-weight:900;color:#13203b;background:linear-gradient(100deg,#b7f3ff,#d4c7ff);box-shadow:0 9px 27px #91dfff20;transition:transform .2s,filter .2s}
+    .recipient .accept:hover{transform:translateY(-2px);filter:brightness(1.05)}
     .recipient .accept:disabled{opacity:.82;cursor:default}
+    .recipient .accept svg{width:17px;height:17px}
+    .recipient .video-stage{margin:25px auto 18px;padding-top:20px;border-top:1px solid #d7efff1c}
+    .recipient .party-panel{margin-top:22px;padding-top:20px;border-top:1px solid #d7efff1c}
     .party-panel{display:none;max-width:520px;margin:24px auto 0;text-align:right}
     .party-panel.show{display:block;animation:rise .55s ease both}
     .party-head{text-align:center;margin-bottom:15px}
@@ -189,23 +215,24 @@
     .site-intro:before,.site-intro:after{content:"";position:absolute;width:min(82vw,620px);aspect-ratio:1;border-radius:50%;border:1px solid #a8edff18;box-shadow:0 0 70px #8edfff0b,inset 0 0 60px #8edfff08;animation:introOrbit 12s linear infinite}
     .site-intro:after{width:min(66vw,480px);border-color:#c7b8ff20;animation-direction:reverse;animation-duration:18s}
     .site-intro.is-leaving{opacity:0;visibility:hidden;filter:blur(16px);pointer-events:none}
-    .intro-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;width:min(100%,540px);padding:20px}
+    .intro-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;width:min(100%,540px);padding:20px}
     .intro-kicker{font:600 11px/1.5 "Google Sans","Google Sans Flex",sans-serif;letter-spacing:1.4px;color:#c2e6f4;text-transform:lowercase}
+    .intro-instruction{margin:4px 0 0;color:#f0f8ff;font-size:clamp(15px,3.5vw,19px);font-weight:800;letter-spacing:-.2px;text-shadow:0 2px 20px #8ceaff40}
     .intro-snow-scene{height:205px;width:100%;margin:0 auto 4px}
-    .intro-snow-scene .orb{width:132px;height:132px;box-shadow:0 0 0 17px #9beaff09,0 0 0 38px #a6a1ff09,0 25px 80px #05091ccc,inset -15px -18px 28px #25346e66,inset 9px 10px 26px #fff8}
+    .intro-snow-scene .orb{width:132px;height:132px;box-shadow:0 0 0 17px #9beaff09,0 0 0 38px #a6a1ff09,0 25px 80px #05091ccc,inset -15px -18px 28px #25346e66,inset 9px 10px 26px #fff8;transition:transform .25s ease,box-shadow .25s ease}
     .intro-snow-scene .orb svg{width:75px;height:75px}
-    .intro-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:49px;padding:0 23px;margin-top:4px;border:1px solid #c7f4ff80;border-radius:15px;background:linear-gradient(105deg,#b4f1ff,#cbc0ff 68%,#ffd8e9);box-shadow:0 10px 35px #90dfff30;color:#101932;font-size:13px;font-weight:900;transition:transform .2s,filter .2s,box-shadow .2s}
-    .intro-cta:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 15px 44px #90dfff4a}
-    .intro-cta:active{transform:translateY(0)}
-    .intro-cta svg{width:17px;height:17px}
+    .intro-globe-button{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .intro-globe-button:hover .orb{transform:scale(1.055);box-shadow:0 0 0 19px #9beaff0d,0 0 0 43px #a6a1ff0d,0 25px 90px #05091ccc,inset -15px -18px 28px #25346e66,inset 9px 10px 26px #fff8,0 0 44px #9beaff42}
+    .intro-globe-button:active .orb{transform:scale(.96)}
+    .intro-globe-button:focus-visible{outline:2px solid #a9efff;outline-offset:8px;border-radius:50%}
     @keyframes introOrbit{to{transform:rotate(360deg)}}
-    @media(max-width:620px){.site-intro:before{width:100vw}.site-intro:after{width:78vw}.intro-snow-scene{height:180px}.intro-snow-scene .orb{width:116px;height:116px}.intro-cta{width:min(100%,260px)}}
+    @media(max-width:620px){.site-intro:before{width:100vw}.site-intro:after{width:78vw}.intro-snow-scene{height:180px}.intro-snow-scene .orb{width:116px;height:116px}.intro-instruction{font-size:15px}}
     @media(prefers-reduced-motion:reduce){.site-intro,.site-intro *{animation:none!important;transition:none!important}.aurora{display:none}}
     @keyframes float{50%{transform:translateY(-9px)}}
     @keyframes twinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
     @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     @keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
-    @media(max-width:620px){.page{padding:20px 17px 28px}main{padding-top:47px}.top-note{font-size:10px;padding:7px 10px}h1{letter-spacing:-2.5px}.snow-scene{height:170px}.orb{width:130px;height:130px}.card{padding:21px 17px;border-radius:23px}.fields{grid-template-columns:1fr}.field input{height:47px}.recipient h2{font-size:21px}.party-options{grid-template-columns:1fr}.party-option{padding:11px 12px}.party-actions{flex-direction:column}.party-copy{width:100%}}
+    @media(max-width:620px){.page{padding:20px 17px 28px}main{padding-top:47px}h1{letter-spacing:-2.5px}.snow-scene{height:170px}.orb{width:130px;height:130px}.card{padding:21px 17px;border-radius:23px}.fields{grid-template-columns:1fr}.field input{height:47px}.recipient{padding:19px 14px;border-radius:22px}.recipient h2{font-size:21px}.sender-photo-wrap{width:min(100%,245px);padding:5px}.sender-photo-wrap img{max-height:315px}.recipient .accept{width:100%}.recipient .video-stage{margin-top:22px;padding-top:17px}.party-options{grid-template-columns:1fr}.party-option{padding:11px 12px}.party-actions{flex-direction:column}.party-copy{width:100%}.photo-upload{min-height:105px}.photo-preview-wrap img{width:61px;height:72px;flex-basis:61px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -213,14 +240,16 @@
   <div class="site-intro" id="siteIntro" aria-hidden="false">
     <div class="intro-core">
       <span class="intro-kicker">sjdplus developments presents</span>
-      <div class="snow-scene intro-snow-scene" aria-hidden="true">
-        <span class="spark s1">✳</span><span class="spark s2">✧</span><span class="spark s3">✳</span><span class="spark s4">✦</span>
-        <div class="orbit"></div>
-        <div class="orb">
-          <svg viewBox="0 0 100 100" fill="none"><path d="M50 9v82M14.5 29.5l71 41M14.5 70.5l71-41M38 16l12 12 12-12M38 84l12-12 12 12M16 38l12 12-12 12M84 38 72 50l12 12" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="50" r="5" fill="#fff"></circle></svg>
+      <p class="intro-instruction">با نیت روی برف کلیک کن شاه 😉</p>
+      <button class="intro-globe-button" id="introEnterBtn" type="button" aria-label="روی گوی برفی کلیک کن و وارد شو">
+        <div class="snow-scene intro-snow-scene" aria-hidden="true">
+          <span class="spark s1">✳</span><span class="spark s2">✧</span><span class="spark s3">✳</span><span class="spark s4">✦</span>
+          <div class="orbit"></div>
+          <div class="orb">
+            <svg viewBox="0 0 100 100" fill="none"><path d="M50 9v82M14.5 29.5l71 41M14.5 70.5l71-41M38 16l12 12 12-12M38 84l12-12 12 12M16 38l12 12-12 12M84 38 72 50l12 12" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="50" cy="50" r="5" fill="#fff"></circle></svg>
+          </div>
         </div>
-      </div>
-      <button class="intro-cta" id="introEnterBtn" type="button">ورود به دنیای برفی <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-send"/></svg></button>
+      </button>
     </div>
   </div>
   <div class="aurora" aria-hidden="true"></div>
@@ -269,6 +298,14 @@
       <section class="recipient" id="recipient" aria-live="polite">
         <div class="stamp"><svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="#b7f3ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-snowflake"/></svg></div>
         <div class="card-kicker">یک پیام مهم از دنیای برفی‌ها</div>
+        <h2 id="recipientTitle">هی رفیق، برفی شدی!</h2>
+        <div class="sender-photo-wrap" id="senderPhotoWrap" hidden>
+          <img id="senderPhotoImg" src="" alt="عکس برفی فرستنده" loading="eager" decoding="async">
+          <div class="sender-photo-label"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-snowflake"/></svg><span>عکس برفیِ فرستنده</span></div>
+        </div>
+        <p id="recipientText">یکی از دوستانت تو را برفی کرده؛ طبق قانون نانوشتهٔ رفاقت، حالا باید مهمانی بدهی! 😄</p>
+        <button class="accept" id="acceptBtn" type="button">قبول! مهمانی با من <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-party"/></svg></button>
+
         <section class="video-stage" id="videoStage" aria-label="پیشنهادهای برفی">
           <div class="video-head">
             <div class="video-heading"><span class="video-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-music"/></svg></span><div><h3 class="video-title">پیشنهادهای برفی</h3><p class="video-caption">یکی را انتخاب کن؛ حال‌وهوای مهمانی را بساز 🎬</p></div></div>
@@ -284,9 +321,7 @@
           <div class="video-meta"><span>پخش خودکار هنگام ورود · شروع بی‌صدا</span><a id="videoYoutubeLink" href="https://youtu.be/nZLg5bdFdJw" target="_blank" rel="noopener noreferrer">تماشا در یوتیوب ↗</a></div>
           <p class="video-fallback">برای شنیدن صدا، دکمهٔ «فعال‌کردن صدا» را بزن.</p>
         </section>
-        <h2 id="recipientTitle">هی رفیق، برفی شدی!</h2>
-        <p id="recipientText">یکی از دوستانت تو را برفی کرده؛ طبق قانون نانوشتهٔ رفاقت، حالا باید مهمانی بدهی! 😄</p>
-        <button class="accept" id="acceptBtn" type="button">قبول! مهمانی با من <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-party"/></svg></button>
+
         <section class="party-panel" id="partyPanel" aria-live="polite">
           <div class="party-head">
             <p class="card-kicker">🎊 حالا وقت انتخاب مهمانی است</p>
@@ -294,12 +329,12 @@
             <p>یکی از پیشنهادها را انتخاب کن تا پیام مهمانی‌ات را برای رفیقت بفرستی.</p>
           </div>
           <div class="party-options" role="group" aria-label="انتخاب محل مهمانی">
-            <button class="party-option" type="button" data-party="رستورانت ضیافت" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="option-copy"><strong>رستورانت ضیافت</strong><small>یک دورهمی خوشمزه و شیک</small></span><span class="check">✓</span></button>
-            <button class="party-option" type="button" data-party="سفارش پیتزا به خانه" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-pizza"/></svg></span><span class="option-copy"><strong>سفارش پیتزا به خانه</strong><small>پیتزا سفارش بده و راحت باش</small></span><span class="check">✓</span></button>
-            <button class="party-option" type="button" data-party="رستورانت کافتریا" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-coffee"/></svg></span><span class="option-copy"><strong>رستورانت کافتریا</strong><small>یک قرار صمیمی با خوراکی</small></span><span class="check">✓</span></button>
-            <button class="party-option" type="button" data-party="رستورانت گلدن" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-wine"/></svg></span><span class="option-copy"><strong>رستورانت گلدن</strong><small>یک شب متفاوت و خاطره‌انگیز</small></span><span class="check">✓</span></button>
-            <button class="party-option" type="button" data-party="مهمانی در خانه" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-house"/></svg></span><span class="option-copy"><strong>مهمانی در خانه</strong><small>دورهمی خودمانی و بی‌تکلف</small></span><span class="check">✓</span></button>
-            <button class="party-option" type="button" data-party="یک سورپرایز به انتخاب خودت" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="option-copy"><strong>سورپرایز کن!</strong><small>انتخابش را به سلیقه خودت بسپار</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="رستورانت ضیافت" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-utensils"/></svg></span><span class="option-copy"><strong>رستورانت ضیافت</strong><small>یک دورهمی خوشمزه و شیک</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="سفارش پیتزا به خانه" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pizza"/></svg></span><span class="option-copy"><strong>سفارش پیتزا به خانه</strong><small>پیتزا سفارش بده و راحت باش</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="رستورانت کافتریا" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coffee"/></svg></span><span class="option-copy"><strong>رستورانت کافتریا</strong><small>یک قرار صمیمی با خوراکی</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="رستورانت گلدن" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wine"/></svg></span><span class="option-copy"><strong>رستورانت گلدن</strong><small>یک شب متفاوت و خاطره‌انگیز</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="مهمانی در خانه" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-house"/></svg></span><span class="option-copy"><strong>مهمانی در خانه</strong><small>دورهمی خودمانی و بی‌تکلف</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="یک سورپرایز به انتخاب خودت" aria-pressed="false"><span class="option-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gift"/></svg></span><span class="option-copy"><strong>سورپرایز کن!</strong><small>انتخابش را به سلیقه خودت بسپار</small></span><span class="check">✓</span></button>
           </div>
           <p class="selection-note" id="selectionNote">هنوز جایی انتخاب نکردی.</p>
           <div class="party-actions">
@@ -312,13 +347,29 @@
       <section class="card" id="createCard">
         <p class="card-kicker">❄️ نوبت توست</p>
         <h2>کی را می‌خواهی برفی کنی؟</h2>
-        <p class="card-copy">اسم‌ها را بنویس، لینک اختصاصی بساز و برای رفیقت بفرست. باقی ماجرا با خودش! 😉</p>
+        <p class="card-copy">اسم‌ها را بنویس، یک عکس برفی انتخاب کن و لینک اختصاصی بساز. عکس و دعوت‌نامه‌ات امن ذخیره می‌شود. 😉</p>
         <form id="barfiForm">
           <div class="fields">
             <div class="field"><label for="friendName">اسم دوستت</label><input id="friendName" name="friend" maxlength="32" placeholder="اسم طرف" autocomplete="off" required></div>
             <div class="field"><label for="senderName">اسم خودت</label><input id="senderName" name="sender" maxlength="32" placeholder="خودت" autocomplete="name"></div>
           </div>
-          <button class="primary" type="submit">برفی‌اش کن! <span aria-hidden="true">❄️</span></button>
+          <div class="photo-field">
+            <label class="photo-label" for="senderPhoto">عکس برفی خودت <span class="required-tag">اجباری</span></label>
+            <div class="photo-upload" id="photoUpload">
+              <label class="photo-upload-prompt" id="photoUploadPrompt" for="senderPhoto">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                <strong>عکس خودت را انتخاب کن</strong>
+                <small>JPG، PNG یا WebP · عکس به‌صورت خودکار فشرده می‌شود</small>
+              </label>
+              <input id="senderPhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-label="آپلود عکس برفی فرستنده" aria-required="true">
+              <div class="photo-preview-wrap" id="photoPreviewWrap" hidden>
+                <img id="photoPreview" src="" alt="پیش‌نمایش عکس انتخاب‌شده">
+                <div class="photo-preview-info"><strong>عکس آماده است ❄️</strong><small id="photoFileName">عکس انتخاب‌شده</small></div>
+              </div>
+            </div>
+            <button class="photo-remove" id="removePhotoBtn" type="button" hidden>حذف عکس و انتخاب دوباره</button>
+          </div>
+          <button class="primary" id="createInviteBtn" type="submit">برفی‌اش کن! <span aria-hidden="true">❄️</span></button>
         </form>
         <div class="result" id="result" aria-live="polite">
           <p class="result-title">لینک برفی آماده شد! 🎉</p>
@@ -356,18 +407,23 @@
     (() => {
       const $ = (id) => document.getElementById(id);
       const params = new URLSearchParams(location.search);
-      const friend=(params.get('to')||'').trim().slice(0,32);
-      const sender=(params.get('from')||'').trim().slice(0,32);
+      let friend=(params.get('to')||'').trim().slice(0,32);
+      let sender=(params.get('from')||'').trim().slice(0,32);
+      const barfiId=(params.get('barfi')||'').trim();
       const createMode=params.get('create')==='1';
+      const isRecipient=Boolean(friend||barfiId);
       const intro=$('siteIntro'),videoFrame=$('barfiVideo'),videoSoundButton=$('videoSoundButton'),videoYoutubeLink=$('videoYoutubeLink'),introEnterBtn=$('introEnterBtn');
       const videoOptions=Array.from(document.querySelectorAll('.video-choice'));
-      let activeVideoId=videoOptions[0]?.dataset.videoId||'nZLg5bdFdJw',videoMuted=true,videoStarted=false;
+      const recipient=$('recipient'),createCard=$('createCard'),hero=$('hero');
+      let activeVideoId=videoOptions[0]?.dataset.videoId||'nZLg5bdFdJw';
+      let videoMuted=true,videoStarted=false;
+
       function videoEmbedUrl(id){
         const query=new URLSearchParams({autoplay:'1',mute:videoMuted?'1':'0',controls:'1',playsinline:'1',rel:'0',modestbranding:'1',enablejsapi:'1',origin:location.origin});
         return 'https://www.youtube.com/embed/'+encodeURIComponent(id)+'?'+query.toString();
       }
       function startVideo(id=activeVideoId){
-        if(!friend||createMode||!videoFrame)return;
+        if(!isRecipient||createMode||!videoFrame)return;
         activeVideoId=id;videoStarted=true;videoFrame.src=videoEmbedUrl(activeVideoId);
         const selected=videoOptions.find(option=>option.dataset.videoId===activeVideoId);
         if(selected&&videoYoutubeLink)videoYoutubeLink.href=selected.dataset.videoUrl;
@@ -377,15 +433,21 @@
         try{videoFrame.contentWindow?.postMessage(JSON.stringify({event:'command',func:command,args}),'https://www.youtube.com');}catch{}
       }
       if(videoFrame)videoFrame.addEventListener('load',()=>{
-        if(!videoStarted)return;if(videoMuted)sendVideoCommand('mute');sendVideoCommand('playVideo');
+        if(!videoStarted)return;
+        if(videoMuted)sendVideoCommand('mute');
+        sendVideoCommand('playVideo');
       });
       function finishIntro(){
-        document.body.classList.add('intro-finished');intro?.classList.add('is-leaving');
-        window.setTimeout(()=>intro?.remove(),800);if(friend&&!createMode)startVideo(activeVideoId);
+        document.body.classList.add('intro-finished');
+        intro?.classList.add('is-leaving');
+        window.setTimeout(()=>intro?.remove(),800);
+        if(isRecipient&&!createMode)startVideo(activeVideoId);
       }
       introEnterBtn?.addEventListener('click',finishIntro);
+
       videoOptions.forEach(option=>option.addEventListener('click',()=>{
-        const id=option.dataset.videoId;if(!id)return;activeVideoId=id;
+        const id=option.dataset.videoId;if(!id)return;
+        activeVideoId=id;
         videoOptions.forEach(item=>item.setAttribute('aria-pressed',String(item===option)));
         if(videoYoutubeLink)videoYoutubeLink.href=option.dataset.videoUrl||'https://youtu.be/'+id;
         if(videoStarted)startVideo(id);
@@ -393,168 +455,177 @@
       videoSoundButton?.addEventListener('click',()=>{
         if(videoMuted){
           videoMuted=false;sendVideoCommand('unMute');sendVideoCommand('setVolume',[65]);sendVideoCommand('playVideo');
-          videoSoundButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume"/></svg><span>بی‌صدا کردن</span>';videoSoundButton.setAttribute('aria-pressed','true');
+          videoSoundButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume"/></svg><span>بی‌صدا کردن</span>';
+          videoSoundButton.setAttribute('aria-pressed','true');
         }else{
           videoMuted=true;sendVideoCommand('mute');
-          videoSoundButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume-off"/></svg><span>فعال‌کردن صدا</span>';videoSoundButton.setAttribute('aria-pressed','false');
+          videoSoundButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume-off"/></svg><span>فعال‌کردن صدا</span>';
+          videoSoundButton.setAttribute('aria-pressed','false');
         }
       });
 
-      const recipient = $('recipient');
-      const createCard = $('createCard');
-      const hero = $('hero');
       const newBarfiButton=$('newBarfiButton');
       if(createMode){
         document.body.classList.add('create-mode');
         hero.querySelector('.eyebrow').innerHTML='<span class="dot"></span> نوبت توست که برفی کنی';
         hero.querySelector('h1').innerHTML='<span class="shine">یکی دیگه رو برفی کن!</span>';
-        hero.querySelector('.lead').textContent='اسم رفیقت را بنویس؛ لینک اختصاصی‌اش را بساز و غافلگیرش کن. 😁';
+        hero.querySelector('.lead').textContent='اسم رفیقت را بنویس؛ عکس برفی‌ات را اضافه کن و لینک اختصاصی بساز. 😁';
         recipient.classList.remove('show');createCard.style.display='';
         newBarfiButton.href='/';newBarfiButton.querySelector('span').textContent='بازگشت به برفی';
         document.title='ساخت برفی جدید | برفی';
-      }else if(friend){
+      }else if(isRecipient){
         document.body.classList.add('recipient-mode');
         hero.querySelector('h1').innerHTML='<span class="shine reveal-word">برفی‌ات کردم!</span>';
         hero.querySelector('.eyebrow').innerHTML='<span class="dot"></span> یک برفی اختصاصی برای تو';
         hero.querySelector('.lead').textContent='رفیق، آماده باش… ظاهراً یک مهمانی طلبت شده! 😏';
-        $('recipientTitle').textContent=friend+' جان، برفی شدی!';
-        $('recipientText').textContent=sender
-          ? sender+' تو را برفی کرده! طبق قانون نانوشتهٔ رفاقت، حالا نوبت توست که مهمانی بدهی. 😄'
-          : 'یکی از دوستانت تو را برفی کرده! طبق قانون نانوشتهٔ رفاقت، حالا نوبت توست که مهمانی بدهی. 😄';
         recipient.classList.add('show');createCard.style.display='none';
-        document.title='برفی شدی، '+friend+'! ❄️';
+        if(friend){
+          $('recipientTitle').textContent=friend+' جان، برفی شدی!';
+          $('recipientText').textContent=sender
+            ? sender+' تو را برفی کرده! طبق قانون نانوشتهٔ رفاقت، حالا نوبت توست که مهمانی بدهی. 😄'
+            : 'یکی از دوستانت تو را برفی کرده! طبق قانون نانوشتهٔ رفاقت، حالا نوبت توست که مهمانی بدهی. 😄';
+          document.title='برفی شدی، '+friend+'! ❄️';
+        }else{
+          $('recipientTitle').textContent='یک لحظه… خبر برفی‌ات در راه است!';
+          $('recipientText').textContent='داریم پیام و عکس مخصوصت را آماده می‌کنیم. ❄️';
+        }
       }
-      $('acceptBtn').addEventListener('click', () => {
-        const acceptButton = $('acceptBtn');
-        if (acceptButton.disabled) return;
-        acceptButton.innerHTML = 'قبول شد! <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-party"/></svg>';
-        acceptButton.disabled = true;
-        $('partyPanel').classList.add('show');
-        toast('برفی قبول شد! حالا مقصد مهمانی را انتخاب کن 🎉');
-        celebrate();
-        $('partyPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
-      });
 
-      let selectedParty = '';
-      document.querySelectorAll('.party-option').forEach((option) => {
-        option.addEventListener('click', () => {
-          selectedParty = option.dataset.party || '';
-          document.querySelectorAll('.party-option').forEach((item) => item.setAttribute('aria-pressed', String(item === option)));
-          $('selectionNote').textContent = 'انتخابت: ' + selectedParty + ' ✨';
-          $('shareChoiceBtn').disabled = false;
-          $('copyChoiceBtn').disabled = false;
-          $('shareChoiceBtn').textContent = sender ? 'فرستادن انتخاب برای ' + sender + ' ↗' : 'فرستادن انتخاب برای رفیق ↗';
+      async function loadBarfiInvite(){
+        if(!barfiId||!isRecipient)return;
+        if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(barfiId)){
+          $('recipientTitle').textContent='این لینک برفی معتبر نیست.';
+          $('recipientText').textContent='از رفیقت بخواه لینک برفی تازه‌ای بسازد.';
+          return;
+        }
+        try{
+          const response=await fetch('/api/barfi?id='+encodeURIComponent(barfiId),{headers:{Accept:'application/json'}});
+          const data=await response.json();
+          if(!response.ok)throw new Error(data.error||'invite_load_failed');
+          friend=String(data.recipient_name||'').slice(0,32);
+          sender=String(data.sender_name||'').slice(0,32);
+          $('recipientTitle').textContent=friend+' جان، برفی شدی!';
+          $('recipientText').textContent=sender
+            ? sender+' تو را برفی کرده! طبق قانون نانوشتهٔ رفاقت، حالا نوبت توست که مهمانی بدهی. 😄'
+            : 'یکی از دوستانت تو را برفی کرده! طبق قانون نانوشتهٔ رفاقت، حالا نوبت توست که مهمانی بدهی. 😄';
+          const photoWrap=$('senderPhotoWrap'),photo=$('senderPhotoImg');
+          photo.src=data.photo_url;
+          photo.alt='عکس برفی '+(sender||'فرستنده');
+          photoWrap.hidden=false;
+          document.title='برفی شدی، '+friend+'! ❄️';
+        }catch(error){
+          $('recipientTitle').textContent='پیام برفی فعلاً در دسترس نیست.';
+          $('recipientText').textContent='لینک را یک‌بار تازه کن؛ اگر مشکل باقی بود، از فرستنده لینک تازه بگیر.';
+          console.error('Barfi invitation could not be loaded:',error);
+        }
+      }
+      if(barfiId)loadBarfiInvite();
+
+      // Keep image work on the client: resize and encode as JPEG before upload.
+      function compressBarfiPhoto(file){
+        return new Promise((resolve,reject)=>{
+          if(!file||!file.type.startsWith('image/')){reject(new Error('لطفاً یک عکس معتبر انتخاب کن.'));return;}
+          if(file.size>12*1024*1024){reject(new Error('حجم عکس اولیه نباید بیشتر از ۱۲ مگابایت باشد.'));return;}
+          const imageUrl=URL.createObjectURL(file);
+          const image=new Image();
+          image.onload=()=>{
+            try{
+              const maxSide=1440;
+              const scale=Math.min(1,maxSide/Math.max(image.naturalWidth,image.naturalHeight));
+              const width=Math.max(1,Math.round(image.naturalWidth*scale));
+              const height=Math.max(1,Math.round(image.naturalHeight*scale));
+              const canvas=document.createElement('canvas');
+              canvas.width=width;canvas.height=height;
+              const ctx=canvas.getContext('2d',{alpha:false});
+              if(!ctx)throw new Error('امکان آماده‌سازی عکس در این مرورگر وجود ندارد.');
+              ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);
+              ctx.drawImage(image,0,0,width,height);
+              canvas.toBlob(blob=>{
+                URL.revokeObjectURL(imageUrl);
+                if(!blob){reject(new Error('فشرده‌سازی عکس ناموفق بود.'));return;}
+                if(blob.size>2.8*1024*1024){reject(new Error('عکس هنوز بزرگ است؛ لطفاً عکس دیگری انتخاب کن.'));return;}
+                resolve(new File([blob],'barfi-photo.jpg',{type:'image/jpeg',lastModified:Date.now()}));
+              },'image/jpeg',0.82);
+            }catch(error){URL.revokeObjectURL(imageUrl);reject(error);}
+          };
+          image.onerror=()=>{URL.revokeObjectURL(imageUrl);reject(new Error('این عکس قابل خواندن نیست؛ JPG، PNG یا WebP انتخاب کن.'));};
+          image.src=imageUrl;
         });
-      });
-
-      function partyMessage() {
-        const greeting = sender ? sender + ' جان، ' : '';
-        return greeting + 'برفی‌ات را قبول کردم! 🥳 مهمانی را در «' + selectedParty + '» برگزار کنیم؟';
       }
 
-      async function copyText(text) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch {
-          const input = document.createElement('textarea');
-          input.value = text;
-          input.style.position = 'fixed';
-          input.style.opacity = '0';
-          document.body.appendChild(input);
-          input.select();
-          const copied = document.execCommand('copy');
-          input.remove();
-          return copied;
+      const photoInput=$('senderPhoto');
+      const photoPreview=$('photoPreview');
+      const photoPreviewWrap=$('photoPreviewWrap');
+      const photoPrompt=$('photoUploadPrompt');
+      const removePhotoBtn=$('removePhotoBtn');
+      let photoPreviewUrl='';
+      photoInput.addEventListener('change',()=>{
+        const file=photoInput.files?.[0];
+        if(!file)return;
+        if(!file.type.startsWith('image/')){
+          toast('لطفاً یک فایل تصویری انتخاب کن.');
+          photoInput.value='';
+          return;
         }
-      }
-
-      $('copyChoiceBtn').addEventListener('click', async () => {
-        if (!selectedParty) return;
-        const copied = await copyText(partyMessage());
-        toast(copied ? 'پیام مهمانی کپی شد؛ برای رفیقت بفرست! 💙' : 'کپی پیام انجام نشد؛ دوباره تلاش کن.');
+        if(photoPreviewUrl)URL.revokeObjectURL(photoPreviewUrl);
+        photoPreviewUrl=URL.createObjectURL(file);
+        photoPreview.src=photoPreviewUrl;
+        $('photoFileName').textContent=file.name;
+        photoPrompt.hidden=true;photoPreviewWrap.hidden=false;removePhotoBtn.hidden=false;
+      });
+      removePhotoBtn.addEventListener('click',()=>{
+        photoInput.value='';
+        if(photoPreviewUrl)URL.revokeObjectURL(photoPreviewUrl);
+        photoPreviewUrl='';photoPreview.removeAttribute('src');
+        photoPrompt.hidden=false;photoPreviewWrap.hidden=true;removePhotoBtn.hidden=true;
       });
 
-      $('shareChoiceBtn').addEventListener('click', async () => {
-        if (!selectedParty) return;
-        const message = partyMessage();
-        if (navigator.share) {
-          try {
-            await navigator.share({title:'قرار مهمانی برفی',text:message});
-          } catch (error) {
-            if (error.name !== 'AbortError') toast('اشتراک‌گذاری انجام نشد.');
-          }
-        } else {
-          const copied = await copyText(message);
-          toast(copied ? 'پیام آماده شد؛ آن را برای رفیقت بفرست! 💙' : 'آماده‌سازی پیام انجام نشد.');
-        }
-      });
-
-      function celebrate() {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const canvas = document.createElement('canvas');
-        canvas.className = 'confetti-canvas';
-        canvas.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(canvas);
-        const context = canvas.getContext('2d');
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        canvas.width = Math.floor(width * ratio);
-        canvas.height = Math.floor(height * ratio);
-        context.scale(ratio, ratio);
-        const palette = ['#a8efff','#c4baff','#ffd0e4','#fff2a8','#9ff0d0','#ffffff'];
-        const particles = Array.from({length:125}, () => ({
-          x: width * .5 + (Math.random() - .5) * 80,
-          y: height * .36 + (Math.random() - .5) * 35,
-          vx: (Math.random() - .5) * 11,
-          vy: -3 - Math.random() * 9,
-          gravity: .14 + Math.random() * .12,
-          size: 3 + Math.random() * 6,
-          rotation: Math.random() * Math.PI,
-          spin: (Math.random() - .5) * .22,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          shape: Math.random() > .3 ? 'rect' : 'circle'
-        }));
-        const started = performance.now();
-        function frame(now) {
-          const elapsed = now - started;
-          context.clearRect(0, 0, width, height);
-          particles.forEach((particle) => {
-            particle.x += particle.vx;
-            particle.y += particle.vy;
-            particle.vy += particle.gravity;
-            particle.vx *= .995;
-            particle.rotation += particle.spin;
-            context.save();
-            context.translate(particle.x, particle.y);
-            context.rotate(particle.rotation);
-            context.fillStyle = particle.color;
-            if (particle.shape === 'circle') {
-              context.beginPath();
-              context.arc(0, 0, particle.size * .55, 0, Math.PI * 2);
-              context.fill();
-            } else {
-              context.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 1.7);
-            }
-            context.restore();
-          });
-          if (elapsed < 3200) requestAnimationFrame(frame);
-          else canvas.remove();
-        }
-        requestAnimationFrame(frame);
-      }
-      $('barfiForm').addEventListener('submit', (event) => {
+      $('barfiForm').addEventListener('submit',async(event)=>{
         event.preventDefault();
-        const name = $('friendName').value.trim();
-        const from = $('senderName').value.trim();
-        if (!name) { $('friendName').focus(); return; }
-        const url = new URL(location.pathname, location.origin);
-        url.searchParams.set('to', name);
-        if (from) url.searchParams.set('from', from);
-        $('shareLink').value = url.toString();
-        $('result').classList.add('show');
-        $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+        const name=$('friendName').value.trim();
+        const from=$('senderName').value.trim();
+        const originalPhoto=photoInput.files?.[0];
+        if(!name){$('friendName').focus();return;}
+        if(!originalPhoto){toast('برای ساخت برفی، اول عکس خودت را انتخاب کن. 📸');photoInput.focus();return;}
+
+        const submitButton=$('createInviteBtn');
+        const previousLabel=submitButton.innerHTML;
+        submitButton.disabled=true;
+        submitButton.textContent='در حال ساخت لینک برفی…';
+        try{
+          const optimizedPhoto=await compressBarfiPhoto(originalPhoto);
+          const uploadForm=new FormData();
+          uploadForm.set('recipientName',name);
+          uploadForm.set('senderName',from);
+          uploadForm.set('photo',optimizedPhoto);
+          const response=await fetch('/api/barfi',{method:'POST',body:uploadForm});
+          const data=await response.json();
+          if(!response.ok){
+            const messages={
+              database_secret_not_configured:'اتصال امن دیتابیس هنوز تنظیم نشده است.',
+              media_storage_not_configured:'فضای ذخیره‌سازی عکس هنوز فعال نیست.',
+              photo_too_large:'حجم عکس بیشتر از اندازه مجاز است.',
+              invalid_image_content:'فایل عکس معتبر نیست؛ دوباره انتخاب کن.'
+            };
+            throw new Error(messages[data.error]||'ساخت برفی انجام نشد. دوباره تلاش کن.');
+          }
+          $('shareLink').value=data.share_url;
+          $('result').classList.add('show');
+          $('result-desc')?.remove();
+          const description=$('.result-desc');
+          if(description){
+            description.textContent=data.notification_status==='sent'
+              ? 'لینک ساخته شد و عکس و مشخصات هم به ربات تلگرام ارسال شد. حالا لینک را برای رفیقت بفرست! ❄️'
+              : 'عکس و لینک در دیتابیس ذخیره شد. اعلان تلگرام پس از تنظیم توکن امن ربات فعال می‌شود.';
+          }
+          $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+          toast(data.notification_status==='sent'?'برفی آماده شد و به ربات هم رسید! 🎉':'برفی آماده شد! لینک را برای رفیقت بفرست. ❄️');
+        }catch(error){
+          toast(error instanceof Error?error.message:'خطا در ساخت لینک برفی.');
+        }finally{
+          submitButton.disabled=false;
+          submitButton.innerHTML=previousLabel;
+        }
       });
       function toast(message) {
         const el = $('toast');
