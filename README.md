@@ -5,7 +5,10 @@ A tiny Persian RTL shareable prank/invitation website. Generate a personalized l
 ## Features
 - Personalized links using URL query parameters (`?to=...` and optional `&from=...`)
 - One-click copy, Telegram, WhatsApp, and native share
-- Recipient reveal and friendly acceptance message
+- Animated personalized recipient reveal with the signature “برفی‌ات کردم!”
+- Confetti celebration after accepting the invitation
+- Party selection: Restaurant Zaefat, home-delivered pizza, Cafeteria, Golden, home party, or a surprise option
+- Share the selected party plan with the inviter using the device share sheet, or copy the message
 - Responsive RTL layout, snowfall animation, reduced-motion support
 - No backend, database, account, or tracking required
 
