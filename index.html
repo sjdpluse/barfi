@@ -35,6 +35,11 @@
     .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#84eafa;box-shadow:0 0 12px #84eafa}
     h1{font-size:clamp(50px,9vw,92px);line-height:1.18;letter-spacing:-4px;margin:19px 0 12px;font-weight:900}
     h1 .shine{background:linear-gradient(100deg,#fff 8%,#a6f0ff 43%,#c2b8ff 75%,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 8px 30px #8ce8ff20)}
+    .recipient-mode .hero h1 .reveal-word{display:inline-block;opacity:0;transform:translateY(26px) scale(.72);animation:barfiReveal 1.05s cubic-bezier(.16,1,.3,1) .12s forwards;filter:drop-shadow(0 0 25px #8ceaff66)}
+    .recipient-mode .hero .eyebrow{animation:badgeReveal .7s ease both}
+    .recipient-mode .hero .snow-scene{animation:rise .8s ease .35s both}
+    @keyframes barfiReveal{0%{opacity:0;transform:translateY(30px) scale(.65) rotate(-4deg);filter:blur(14px) drop-shadow(0 0 0 transparent)}55%{opacity:1;transform:translateY(-5px) scale(1.08) rotate(1deg);filter:blur(0) drop-shadow(0 0 34px #8ceaffaa)}78%{transform:translateY(1px) scale(.98) rotate(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:drop-shadow(0 0 24px #8ceaff66)}}
+    @keyframes badgeReveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
     .lead{font-size:clamp(15px,2vw,18px);line-height:2;color:#c5d1e7;max-width:590px;margin:0 auto}
     .snow-scene{height:194px;max-width:510px;margin:16px auto -2px;position:relative;display:grid;place-items:center}
     .orb{width:148px;height:148px;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 32% 24%,#fff 0,#dff9ff 15%,#9cddf4 42%,#647fc7 73%,#333f78 100%);box-shadow:0 0 0 15px #9beaff08,0 0 0 34px #a6a1ff08,0 25px 70px #05091c99,inset -15px -18px 28px #25346e66,inset 9px 10px 26px #fff8;animation:float 5s ease-in-out infinite}
@@ -72,14 +77,35 @@
     .recipient p{color:#c0cee2;font-size:14px;line-height:2;margin:0 auto 17px;max-width:420px}
     .recipient .accept{border:0;border-radius:13px;padding:13px 22px;font-weight:900;color:#13203b;background:linear-gradient(100deg,#b7f3ff,#d4c7ff)}
     .recipient .again{display:block;margin:12px auto 0;border:0;background:transparent;color:#b5d7ef;font-size:12px;text-decoration:underline;text-underline-offset:4px}
-    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:770px;margin:63px auto 0}
-    .step{border:1px solid #d7efff16;background:#ffffff05;border-radius:19px;padding:17px 16px;text-align:center}
-    .step-icon{width:40px;height:40px;margin:0 auto 10px;display:grid;place-items:center;border-radius:13px;background:#a1eaff12;color:#9deafa;font-size:19px}
-    .step strong{display:block;font-size:13px;margin-bottom:4px}
-    .step span{display:block;color:#9eacc6;font-size:11px;line-height:1.8}
+    .recipient .accept:disabled{opacity:.82;cursor:default}
+    .party-panel{display:none;max-width:520px;margin:24px auto 0;text-align:right}
+    .party-panel.show{display:block;animation:rise .55s ease both}
+    .party-head{text-align:center;margin-bottom:15px}
+    .party-head .card-kicker{margin-bottom:5px}
+    .party-head h3{font-size:19px;margin:0 0 5px}
+    .party-head p:last-child{font-size:12px;line-height:1.8;color:#aebbd4;margin:0}
+    .party-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .party-option{min-width:0;display:flex;align-items:center;gap:10px;text-align:right;padding:12px 11px;border:1px solid #d7efff20;border-radius:15px;background:#ffffff08;color:#f6fbff;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+    .party-option:hover{transform:translateY(-2px);border-color:#9deafa77}
+    .party-option[aria-pressed="true"]{border-color:#9deafa;background:linear-gradient(120deg,#8beaff20,#b9aaff20);box-shadow:0 0 0 2px #8deaff18,0 9px 25px #060b2044}
+    .party-option .emoji{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:#a5eaff12;font-size:21px}
+    .party-option .option-copy{flex:1;min-width:0}
+    .party-option strong{display:block;font-size:12px;margin-bottom:3px}
+    .party-option small{display:block;color:#9eacc6;font-size:10px;line-height:1.6}
+    .party-option .check{opacity:0;color:#aaf1ff;font-weight:900;font-size:14px}
+    .party-option[aria-pressed="true"] .check{opacity:1}
+    .selection-note{min-height:22px;text-align:center;color:#aeeeff;font-size:12px;margin:12px 0}
+    .party-actions{display:flex;gap:9px}
+    .party-actions button{height:45px;border-radius:12px;font-size:12px;font-weight:800}
+    .party-send{flex:1;border:0;background:linear-gradient(100deg,#b4f1ff,#c3c0ff);color:#121a35}
+    .party-copy{padding:0 15px;border:1px solid #9deaff44;background:#9deaff12;color:#d7f8ff}
+    .party-actions button:disabled{opacity:.4;cursor:not-allowed}
+    .confetti-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
     .footnote{text-align:center;color:#7888a8;font-size:11px;margin:29px auto 0;line-height:1.9}
-    footer{display:flex;align-items:center;justify-content:center;gap:7px;color:#8191ae;font-size:11px;margin-top:32px}
-    footer .heart{color:#ffb9d3}
+    .footnote{text-align:center;color:#7888a8;font-size:11px;margin:29px auto 0;line-height:1.9}
+    footer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#8191ae;font-size:11px;margin-top:32px;text-align:center}
+    footer .heart{color:#ffb9d3;font-size:15px;line-height:1}
+    footer .footer-credit{margin-top:5px;color:#a9eafa;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
     .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e5f8ff;color:#14203d;border-radius:99px;padding:10px 17px;font-size:12px;font-weight:800;box-shadow:0 10px 30px #0005;transition:all .25s;z-index:5;white-space:nowrap}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     .snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
@@ -88,7 +114,7 @@
     @keyframes twinkle{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
     @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
     @keyframes fall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
-    @media(max-width:620px){.page{padding:20px 17px 28px}main{padding-top:47px}.top-note{font-size:10px;padding:7px 10px}h1{letter-spacing:-2.5px}.snow-scene{height:170px}.orb{width:130px;height:130px}.card{padding:21px 17px;border-radius:23px}.fields{grid-template-columns:1fr}.field input{height:47px}.how{grid-template-columns:1fr;gap:9px;margin-top:38px}.step{display:flex;align-items:center;text-align:right;gap:13px;padding:12px 14px}.step-icon{margin:0;flex-shrink:0}.step strong{margin:0}.step span{margin-right:auto;max-width:180px;text-align:left}.recipient h2{font-size:21px}}
+    @media(max-width:620px){.page{padding:20px 17px 28px}main{padding-top:47px}.top-note{font-size:10px;padding:7px 10px}h1{letter-spacing:-2.5px}.snow-scene{height:170px}.orb{width:130px;height:130px}.card{padding:21px 17px;border-radius:23px}.fields{grid-template-columns:1fr}.field input{height:47px}.recipient h2{font-size:21px}.party-options{grid-template-columns:1fr}.party-option{padding:11px 12px}.party-actions{flex-direction:column}.party-copy{width:100%}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
@@ -124,6 +150,26 @@
         <p id="recipientText">یکی از دوستانت تو را برفی کرده؛ طبق قانون نانوشتهٔ رفاقت، حالا باید مهمانی بدهی! 😄</p>
         <button class="accept" id="acceptBtn" type="button">قبول! مهمانی با من 🎉</button>
         <button class="again" id="makeOwnBtn" type="button">حالا من یکی دیگر را برفی کنم ←</button>
+        <section class="party-panel" id="partyPanel" aria-live="polite">
+          <div class="party-head">
+            <p class="card-kicker">🎊 حالا وقت انتخاب مهمانی است</p>
+            <h3>کجا مهمانی بگیریم؟</h3>
+            <p>یکی از پیشنهادها را انتخاب کن تا پیام مهمانی‌ات را برای رفیقت بفرستی.</p>
+          </div>
+          <div class="party-options" role="group" aria-label="انتخاب محل مهمانی">
+            <button class="party-option" type="button" data-party="رستورانت ضیافت" aria-pressed="false"><span class="emoji">🍽️</span><span class="option-copy"><strong>رستورانت ضیافت</strong><small>یک دورهمی خوشمزه و شیک</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="سفارش پیتزا به خانه" aria-pressed="false"><span class="emoji">🍕</span><span class="option-copy"><strong>پیتزا در خانه</strong><small>پیتزا سفارش بده و راحت باش</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="رستورانت کافتریا" aria-pressed="false"><span class="emoji">☕</span><span class="option-copy"><strong>رستورانت کافتریا</strong><small>یک قرار صمیمی با خوراکی</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="رستورانت گلدن" aria-pressed="false"><span class="emoji">🥂</span><span class="option-copy"><strong>رستورانت گلدن</strong><small>یک شب متفاوت و خاطره‌انگیز</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="مهمانی در خانه" aria-pressed="false"><span class="emoji">🏡</span><span class="option-copy"><strong>مهمانی در خانه</strong><small>دورهمی خودمانی و بی‌تکلف</small></span><span class="check">✓</span></button>
+            <button class="party-option" type="button" data-party="یک سورپرایز به انتخاب خودت" aria-pressed="false"><span class="emoji">🎁</span><span class="option-copy"><strong>سورپرایز کن!</strong><small>انتخابش را به سلیقه خودت بسپار</small></span><span class="check">✓</span></button>
+          </div>
+          <p class="selection-note" id="selectionNote">هنوز جایی انتخاب نکردی.</p>
+          <div class="party-actions">
+            <button class="party-send" id="shareChoiceBtn" type="button" disabled>فرستادن انتخاب برای رفیق ↗</button>
+            <button class="party-copy" id="copyChoiceBtn" type="button" disabled>کپی پیام</button>
+          </div>
+        </section>
       </section>
 
       <section class="card" id="createCard">
@@ -132,8 +178,8 @@
         <p class="card-copy">اسم‌ها را بنویس، لینک اختصاصی بساز و برای رفیقت بفرست. باقی ماجرا با خودش! 😉</p>
         <form id="barfiForm">
           <div class="fields">
-            <div class="field"><label for="friendName">اسم دوستت</label><input id="friendName" name="friend" maxlength="32" placeholder="مثلاً احمد" autocomplete="off" required></div>
-            <div class="field"><label for="senderName">اسم خودت</label><input id="senderName" name="sender" maxlength="32" placeholder="مثلاً سجاد" autocomplete="name"></div>
+            <div class="field"><label for="friendName">اسم دوستت</label><input id="friendName" name="friend" maxlength="32" placeholder="اسم طرف" autocomplete="off" required></div>
+            <div class="field"><label for="senderName">اسم خودت</label><input id="senderName" name="sender" maxlength="32" placeholder="خودت" autocomplete="name"></div>
           </div>
           <button class="primary" type="submit">برفی‌اش کن! <span aria-hidden="true">❄️</span></button>
         </form>
@@ -145,14 +191,9 @@
         </div>
       </section>
 
-      <section class="how" aria-label="روش استفاده">
-        <div class="step"><div class="step-icon">✍️</div><div><strong>۱. اسم رفیقت را بنویس</strong><span>دعوت‌نامه مخصوص خودش ساخته می‌شود.</span></div></div>
-        <div class="step"><div class="step-icon">📨</div><div><strong>۲. لینک را بفرست</strong><span>در چت گروهی یا خصوصی غافلگیرش کن.</span></div></div>
-        <div class="step"><div class="step-icon">🥳</div><div><strong>۳. منتظر مهمانی باش!</strong><span>حالا نوبت رفیقت است که دست‌به‌کار شود.</span></div></div>
-      </section>
       <p class="footnote">برفی یک شوخی دوستانه و رسم شیرین رفاقت است؛<br>مهمانی‌اش هم با رضایت و خوشی همه قشنگ‌تر می‌شود. 💙</p>
     </main>
-    <footer><span>ساخته‌شده برای لحظه‌های خوب</span><span class="heart">♥</span><span>با کمی برف و کلی رفاقت</span></footer>
+    <footer><span>ساخته‌شده برای لحظه‌های خوب</span><span class="heart">♥</span><span>با کمی برف و کلی رفاقت</span><span class="footer-credit">SJDplus Developments</span></footer>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -166,8 +207,10 @@
       const createCard = $('createCard');
       const hero = $('hero');
       if (friend) {
-        hero.querySelector('h1').innerHTML = '<span class="shine">خبر برفی داری!</span>';
-        hero.querySelector('.lead').textContent = 'این پیام را یک دوست برایت فرستاده؛ آماده‌ای؟ 👀';
+        document.body.classList.add('recipient-mode');
+        hero.querySelector('h1').innerHTML = '<span class="shine reveal-word">برفی‌ات کردم!</span>';
+        hero.querySelector('.eyebrow').innerHTML = '<span class="dot"></span> یک برفی اختصاصی برای تو';
+        hero.querySelector('.lead').textContent = 'یک پیام دوستانه برای تو رسیده؛ آماده‌ای ببینی چه کسی برفی‌ات کرده؟ 👀';
         $('recipientTitle').textContent = friend + ' جان، برفی شدی!';
         $('recipientText').textContent = sender
           ? sender + ' تو را برفی کرده! طبق قانون نانوشتهٔ رفاقت، حالا نوبت توست که مهمانی بدهی. 😄'
@@ -176,17 +219,126 @@
         createCard.style.display = 'none';
         document.title = 'برفی شدی، ' + friend + '! ❄️';
       }
-      $('acceptBtn').addEventListener('click', async () => {
-        const message = (sender ? sender + ' جان، برفی‌ات را قبول کردم! مهمانی با من؛ فقط تاریخش را هماهنگ کنیم. 🥳' : 'برفی‌ات را قبول کردم! مهمانی با من؛ فقط تاریخش را هماهنگ کنیم. 🥳');
-        try {
-          await navigator.clipboard.writeText(message);
-          toast('پیام قبول برفی کپی شد؛ برای رفیقت بفرست! 💙');
-        } catch {
-          toast(message);
-        }
-        $('acceptBtn').textContent = 'قبول شد! 🥳';
-        $('acceptBtn').disabled = true;
+      $('acceptBtn').addEventListener('click', () => {
+        const acceptButton = $('acceptBtn');
+        if (acceptButton.disabled) return;
+        acceptButton.textContent = 'قبول شد! 🥳';
+        acceptButton.disabled = true;
+        $('partyPanel').classList.add('show');
+        toast('برفی قبول شد! حالا مقصد مهمانی را انتخاب کن 🎉');
+        celebrate();
+        $('partyPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
       });
+
+      let selectedParty = '';
+      document.querySelectorAll('.party-option').forEach((option) => {
+        option.addEventListener('click', () => {
+          selectedParty = option.dataset.party || '';
+          document.querySelectorAll('.party-option').forEach((item) => item.setAttribute('aria-pressed', String(item === option)));
+          $('selectionNote').textContent = 'انتخابت: ' + selectedParty + ' ✨';
+          $('shareChoiceBtn').disabled = false;
+          $('copyChoiceBtn').disabled = false;
+          $('shareChoiceBtn').textContent = sender ? 'فرستادن انتخاب برای ' + sender + ' ↗' : 'فرستادن انتخاب برای رفیق ↗';
+        });
+      });
+
+      function partyMessage() {
+        const greeting = sender ? sender + ' جان، ' : '';
+        return greeting + 'برفی‌ات را قبول کردم! 🥳 مهمانی را در «' + selectedParty + '» برگزار کنیم؟';
+      }
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          const input = document.createElement('textarea');
+          input.value = text;
+          input.style.position = 'fixed';
+          input.style.opacity = '0';
+          document.body.appendChild(input);
+          input.select();
+          const copied = document.execCommand('copy');
+          input.remove();
+          return copied;
+        }
+      }
+
+      $('copyChoiceBtn').addEventListener('click', async () => {
+        if (!selectedParty) return;
+        const copied = await copyText(partyMessage());
+        toast(copied ? 'پیام مهمانی کپی شد؛ برای رفیقت بفرست! 💙' : 'کپی پیام انجام نشد؛ دوباره تلاش کن.');
+      });
+
+      $('shareChoiceBtn').addEventListener('click', async () => {
+        if (!selectedParty) return;
+        const message = partyMessage();
+        if (navigator.share) {
+          try {
+            await navigator.share({title:'قرار مهمانی برفی',text:message});
+          } catch (error) {
+            if (error.name !== 'AbortError') toast('اشتراک‌گذاری انجام نشد.');
+          }
+        } else {
+          const copied = await copyText(message);
+          toast(copied ? 'پیام آماده شد؛ آن را برای رفیقت بفرست! 💙' : 'آماده‌سازی پیام انجام نشد.');
+        }
+      });
+
+      function celebrate() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = document.createElement('canvas');
+        canvas.className = 'confetti-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+        const context = canvas.getContext('2d');
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        canvas.width = Math.floor(width * ratio);
+        canvas.height = Math.floor(height * ratio);
+        context.scale(ratio, ratio);
+        const palette = ['#a8efff','#c4baff','#ffd0e4','#fff2a8','#9ff0d0','#ffffff'];
+        const particles = Array.from({length:125}, () => ({
+          x: width * .5 + (Math.random() - .5) * 80,
+          y: height * .36 + (Math.random() - .5) * 35,
+          vx: (Math.random() - .5) * 11,
+          vy: -3 - Math.random() * 9,
+          gravity: .14 + Math.random() * .12,
+          size: 3 + Math.random() * 6,
+          rotation: Math.random() * Math.PI,
+          spin: (Math.random() - .5) * .22,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: Math.random() > .3 ? 'rect' : 'circle'
+        }));
+        const started = performance.now();
+        function frame(now) {
+          const elapsed = now - started;
+          context.clearRect(0, 0, width, height);
+          particles.forEach((particle) => {
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            particle.vy += particle.gravity;
+            particle.vx *= .995;
+            particle.rotation += particle.spin;
+            context.save();
+            context.translate(particle.x, particle.y);
+            context.rotate(particle.rotation);
+            context.fillStyle = particle.color;
+            if (particle.shape === 'circle') {
+              context.beginPath();
+              context.arc(0, 0, particle.size * .55, 0, Math.PI * 2);
+              context.fill();
+            } else {
+              context.fillRect(-particle.size / 2, -particle.size / 2, particle.size, particle.size * 1.7);
+            }
+            context.restore();
+          });
+          if (elapsed < 3200) requestAnimationFrame(frame);
+          else canvas.remove();
+        }
+        requestAnimationFrame(frame);
+      }
       $('makeOwnBtn').addEventListener('click', () => {
         recipient.classList.remove('show');
         createCard.style.display = '';
