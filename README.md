@@ -25,3 +25,20 @@ This is a static site. Serve the repository root as the Pages output directory; 
 
 ## Note
 The acceptance interaction is playful and local to the recipient's browser. It does not send a notification to the sender or create a real booking.
+
+## Server-side invite flow
+
+- Sender photos are resized to JPEG in the browser, then uploaded through Cloudflare Pages Functions.
+- Photo objects are saved under the `barfi/` prefix in the existing Pakat R2 bucket binding (`PAKAT_MEDIA`).
+- Invitation metadata is stored in the Pakat Supabase project in `public.barfi_invites`; the table has RLS enabled and is accessible only through the server-side service role.
+- The recipient opens a non-guessable `?barfi=<uuid>` link. The Pages Function resolves the invite and serves its image from R2.
+- A Telegram `sendPhoto` notification is sent to the configured chat when a fresh bot token is available.
+
+### Required Cloudflare Pages production secrets
+
+Set these under **Workers & Pages → barfi-party → Settings → Variables and Secrets → Production**:
+
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase server-side secret/service-role key for the Pakat project. Never expose it in the browser.
+- `TELEGRAM_BOT_TOKEN` — a newly rotated Telegram bot token. Store it as a secret, never in Git.
+
+The production Pages configuration already includes `SUPABASE_URL`, `TELEGRAM_CHAT_ID`, and the `PAKAT_MEDIA` R2 binding. Bot notifications remain pending until `TELEGRAM_BOT_TOKEN` is set. Invite creation and retrieval remain unavailable until `SUPABASE_SERVICE_ROLE_KEY` is set.
