@@ -9,7 +9,11 @@ A tiny Persian RTL shareable prank/invitation website. Generate a personalized l
 - Confetti celebration after accepting the invitation
 - Party selection: Restaurant Zaefat, home-delivered pizza, Cafeteria, Golden, home party, or a surprise option
 - Share the selected party plan with the inviter using the device share sheet, or copy the message
-- Responsive RTL layout, snowfall animation, reduced-motion support
+- Responsive RTL layout, cinematic branded intro, animated aurora background, snowfall, and reduced-motion support
+- Blurry-in headline reveal with an animated ice-gradient
+- Embedded YouTube video configured for muted autoplay with an on-page sound toggle
+- Google Sans typography for the SJDplus Developments credit
+- Professional inline SVG iconography
 - No backend, database, account, or tracking required
 
 ## Deploy
